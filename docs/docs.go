@@ -94,7 +94,7 @@ const docTemplate = `{
                         "description": "Forbidden"
                     },
                     "404": {
-                        "description": "User was not found"
+                        "description": "Project was not found"
                     },
                     "500": {
                         "description": "Internal Server Error"
