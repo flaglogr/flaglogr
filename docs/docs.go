@@ -244,7 +244,7 @@ const docTemplate = `{
     },
     "tags": [
         {
-            "description": "Asset CRUD (assets are any type of file the user can upload)",
+            "description": "Project management endpoints",
             "name": "projects"
         }
     ]

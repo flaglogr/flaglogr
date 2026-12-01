@@ -31,7 +31,7 @@ import (
 // @schemes 	  http https
 //
 // @tag.name projects
-// @tag.description Asset CRUD (assets are any type of file the user can upload)
+// @tag.description Project management endpoints
 //
 // @BasePath  /
 func main() {
@@ -84,6 +84,8 @@ func main() {
 		ses.Set("email", email)
 		ses.Save()
 	}, true, nil, prod)
+
+	// TODO: CSRF protections, more security stuff
 
 	// Routes
 	c := controller.NewController(db)
