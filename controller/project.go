@@ -79,6 +79,7 @@ func (m *Controller) CreateProject(c *gin.Context) {
 // @Tags		projects
 // @Produce		json
 // @Accept      json
+// @Param		id path string true "The id of the project to update"
 // @Param		payload body model.UpdateProjectRequest true "Details to update for the project"
 // @Success		200	{object}		nil "Project updated successfully"
 // @Failure		400	{object}		nil
