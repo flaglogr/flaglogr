@@ -49,20 +49,20 @@ const router = createRouter( {
             }
         },
         {
-            'path': '/settings',
-            'name': 'settings',
-            'component': () => import( '@/pages/SettingsView.vue' ),
-            'meta': {
-                'title': 'Settings',
-                'auth': true
-            }
-        },
-        {
             'path': '/profile',
             'name': 'profile',
             'component': () => import( '@/pages/ProfileView.vue' ),
             'meta': {
                 'title': 'Profile',
+                'auth': true
+            }
+        },
+        {
+            'path': '/project/settings',
+            'name': 'project-settings',
+            'component': () => import( '@/pages/ProjectSettings.vue' ),
+            'meta': {
+                'title': 'Project Settings',
                 'auth': true
             }
         },

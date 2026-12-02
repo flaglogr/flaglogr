@@ -50,16 +50,16 @@
                 link
                 to="/ab-testing"
             />
+            <v-list-item
+                prepend-icon="mdi-cog"
+                title="Project Settings"
+                value="project-settings"
+                link
+                to="/project/settings"
+            />
         </v-list>
         <template #append>
             <v-list density="compact">
-                <v-list-item
-                    prepend-icon="mdi-cog"
-                    title="Settings"
-                    value="settings"
-                    link
-                    to="/settings"
-                />
                 <v-list-item
                     prepend-icon="mdi-theme-light-dark"
                     title="Theme"
