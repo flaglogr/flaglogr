@@ -17,6 +17,8 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	projects.PATCH("/update/:id", c.UpdateProject)
 	projects.DELETE("/delete/:id", c.DeleteProject)
 
+	r.GET("/user/profile", oidclogin.EnsureLogin(false), c.GetUserProfile)
+
 	// ── Healthcheck ──────────────────────────────────────────────────
 	r.GET("/healthz", func(c *gin.Context) { c.JSON(200, gin.H{"status": true}) })
 
@@ -24,7 +26,7 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 	docs.SwaggerInfo.BasePath = "/"
 
-	admin := r.Group("/admin", oidclogin.EnsureLogin(false))
+	admin := r.Group("/admin", oidclogin.EnsureLogin(true))
 	admin.Static("", "./web")
 
 	logr.Info("\n\n\n==> API documentation available at http://localhost:8080/swagger/index.html <==\n\n\n")

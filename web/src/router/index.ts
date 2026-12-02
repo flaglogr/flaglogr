@@ -31,6 +31,33 @@ const router = createRouter( {
             }
         },
         {
+            'path': '/ab-testing',
+            'name': 'abtesting',
+            'component': () => import( '@/pages/ABTesting.vue' ),
+            'meta': {
+                'title': 'A/B testing',
+                'auth': true
+            }
+        },
+        {
+            'path': '/logs',
+            'name': 'logs',
+            'component': () => import( '@/pages/LogsViewer.vue' ),
+            'meta': {
+                'title': 'Logs',
+                'auth': true
+            }
+        },
+        {
+            'path': '/settings',
+            'name': 'settings',
+            'component': () => import( '@/pages/SettingsView.vue' ),
+            'meta': {
+                'title': 'Settings',
+                'auth': true
+            }
+        },
+        {
             'path': '/login',
             'name': 'login',
             'component': () => import( '@/pages/LoginPage.vue' ),

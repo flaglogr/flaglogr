@@ -1,9 +1,13 @@
 <script setup lang="ts">
     import {
+        useAuthStore
+    } from '@/stores/authstore';
+    import {
         useTheme
     } from 'vuetify';
 
     const theme = useTheme();
+    const store = useAuthStore();
 </script>
 
 <template>
@@ -14,11 +18,11 @@
     >
         <v-list nav>
             <v-list-item
-                prepend-avatar="https://randomuser.me/api/portraits/women/84.jpg"
-                subtitle="jane.doe@example.ccom"
-                title="Jane Doe"
+                prepend-avatar="https://cdn.janishutz.com/logo.jpg"
+                :subtitle="store.email"
+                :title="store.username"
                 link
-                href="/profile"
+                to="/profile"
             />
         </v-list>
 
@@ -30,21 +34,21 @@
                 title="Home"
                 value="home"
                 link
-                href="/"
+                to="/"
             />
             <v-list-item
-                prepend-icon="mdi-flag"
-                title="Feature Flags"
-                value="feature-flags"
+                prepend-icon="mdi-clipboard"
+                title="Logs"
+                value="logs"
                 link
-                href="/flags"
+                to="/logs"
             />
             <v-list-item
                 prepend-icon="mdi-ab-testing"
                 title="A/B Testing"
                 value="ab-testing"
                 link
-                href="/ab-testing"
+                to="/ab-testing"
             />
         </v-list>
         <template #append>
@@ -54,7 +58,7 @@
                     title="Settings"
                     value="settings"
                     link
-                    href="/settings"
+                    to="/settings"
                 />
                 <v-list-item
                     prepend-icon="mdi-theme-light-dark"
