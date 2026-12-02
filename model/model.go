@@ -26,7 +26,7 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 		}
 	} else {
 		gormConf = gorm.Config{
-			Logger: logger.Default.LogMode(logger.Info),
+			Logger:          logger.Default.LogMode(logger.Info),
 			CreateBatchSize: 250,
 		}
 	}
@@ -40,6 +40,8 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 	db.Exec("PRAGMA foreign_keys = ON")
 
 	db.AutoMigrate(&User{})
+	db.AutoMigrate(&ProjectPermission{})
+	db.SetupJoinTable(&User{}, "Projects", &ProjectPermission{})
 	db.AutoMigrate(&Evaluation{})
 	db.AutoMigrate(&EvaluationResult{})
 	db.AutoMigrate(&Flag{})

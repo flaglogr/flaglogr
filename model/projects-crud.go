@@ -1,9 +1,9 @@
 package model
 
 import (
+	"errors"
 	"time"
 
-	"github.com/TwiN/logr"
 	"gorm.io/gorm"
 )
 
@@ -35,9 +35,6 @@ func (c *DBConnector) UpdateProject(id uint, req UpdateProjectRequest, uid uint)
 
 	project.Name = dereferenceOrDefault(req.Name, project.Name)
 	project.UpdatedAt = time.Now()
-	if req.GroupID != nil {
-		project.GroupID = req.GroupID
-	}
 
 	if c.DB.Save(&project).Error != nil {
 		return false
@@ -45,31 +42,96 @@ func (c *DBConnector) UpdateProject(id uint, req UpdateProjectRequest, uid uint)
 	return true
 }
 
-func (c *DBConnector) CreateProject(req CreateProjectRequest, userid uint) (uint, bool) {
+func (c *DBConnector) AddNewUserToProject(id uint, uidToAdd uint, permission uint, uid uint) error {
+	if permission > 2 {
+		return errors.New("ERR_ONLY_ONE_OWNER_ALLOWED")
+	}
+
+	// TODO: Write this function
+	project, err := c.GetProject(id, uid)
+	if err != nil {
+		return err
+	}
+
+	executingUserPermissions, err := gorm.G[ProjectPermission](c.DB).Where("user_id = ? AND project_id = ?", uid, id).First(ctx)
+	if err != nil {
+		return err
+	}
+
+	if executingUserPermissions.Permission < 2 {
+		return errors.New("ERR_MISSING_PERMISSION")
+	}
+
+	perms := ProjectPermission{
+		ProjectID:  project.ID,
+		UserID:     uidToAdd,
+		Permission: permission,
+	}
+
+	if err := c.DB.Create(&perms).Error; err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *DBConnector) RemoveUserFromProject(id uint, uidToRemove uint, uid uint) error {
+	executingUserPermissions, err := gorm.G[ProjectPermission](c.DB).Where("user_id = ? AND project_id = ?", uid, id).First(ctx)
+	if err != nil {
+		return err
+	}
+	toRemoveUserPermissions, err := gorm.G[ProjectPermission](c.DB).Where("user_id = ? AND project_id = ?", uidToRemove, id).First(ctx)
+	if err != nil {
+		return err
+	}
+
+	if executingUserPermissions.Permission < 2 || executingUserPermissions.Permission < toRemoveUserPermissions.Permission {
+		return errors.New("ERR_MISSING_PERMISSION")
+	}
+
+	if err := c.DB.Delete(&toRemoveUserPermissions).Error; err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *DBConnector) CreateProject(req CreateProjectRequest, userid uint) (uint, error) {
 	project := Project{
 		Name:      req.Name,
-		UserID:    userid,
 		UpdatedAt: time.Now(),
 	}
 
 	result := gorm.WithResult()
 	err := gorm.G[Project](c.DB, result).Create(ctx, &project)
 	if err != nil {
-		return 0, false
+		return 0, err
 	}
-	return project.ID, true
+
+	perms := ProjectPermission{
+		ProjectID:  project.ID,
+		UserID:     userid,
+		Permission: 3,
+	}
+
+	if err := c.DB.Create(&perms).Error; err != nil {
+		return 0, err
+	}
+
+	return project.ID, nil
 }
 
-func (c *DBConnector) DeleteProject(id uint, uid uint) bool {
+func (c *DBConnector) DeleteProject(id uint, uid uint) error {
 	_, err := c.GetProject(id, uid)
 	if err != nil {
-		logr.Error(err.Error())
-		return false
+		return err
+	}
+
+	if err := c.DB.Exec("DELETE FROM project_permissions WHERE project_id = ?", id).Error; err != nil {
+		return err
 	}
 
 	if rows, err := gorm.G[Project](c.DB).Where("id = ?", id).Delete(ctx); err != nil || rows == 0 {
-		return false
+		return err
 	}
 
-	return true
+	return nil
 }

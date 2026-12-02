@@ -36,7 +36,7 @@ func (m *Controller) GetAllABTests(c *gin.Context) {
 // @Description	Retrieve a list of all abtesting of all groups of the current user
 // @Tags		abtesting
 // @Produce		json
-// @Success		200	{object}		[]model.Project
+// @Success		200	{object}		model.Project
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
 // @Failure		500	{object}		nil
@@ -51,7 +51,7 @@ func (m *Controller) GetABTestEvaluations(c *gin.Context) {
 // @Description	Retrieve a list of all abtesting of all groups of the current user
 // @Tags		abtesting
 // @Produce		json
-// @Success		200	{object}		[]model.Project
+// @Success		201	{object}		nil
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
 // @Failure		500	{object}		nil

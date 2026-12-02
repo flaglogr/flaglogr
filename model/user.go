@@ -4,15 +4,11 @@ type User struct {
 	ID       uint `gorm:"primaryKey"`
 	OidcId   string
 	Username string
-	IsAdmin  bool
-	Projects []Project
-	Groups   []Group `gorm:"many2many:user_groups;constraint:OnDelete:CASCADE"`
+	Projects []ProjectPermission `gorm:"many2many:project_permissions;"`
 }
 
-// A group is what manages projects and has a number of users
-type Group struct {
-	ID       uint `gorm:"primaryKey"`
-	Projects []Project
-	Name     string
-	Users    []User `gorm:"many2many:user_groups;constraint:OnDelete:CASCADE"`
+type ProjectPermission struct {
+	ProjectID  uint `gorm:"primaryKey"`
+	UserID     uint `gorm:"primaryKey"`
+	Permission uint // 0 = read, 1 = write, 2 = manage, 3 = owner
 }

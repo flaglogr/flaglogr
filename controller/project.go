@@ -62,8 +62,8 @@ func (m *Controller) CreateProject(c *gin.Context) {
 		return
 	}
 
-	id, ok := m.db.CreateProject(req, uid)
-	if ok {
+	id, err := m.db.CreateProject(req, uid)
+	if err != nil {
 		c.JSON(201, CreatedResponse{
 			Id: id,
 		})
@@ -142,7 +142,7 @@ func (m *Controller) DeleteProject(c *gin.Context) {
 		return
 	}
 
-	if m.db.DeleteProject(uint(id), uid) {
+	if err := m.db.DeleteProject(uint(id), uid); err != nil {
 		c.JSON(204, nil)
 	} else {
 		c.JSON(404, nil)
