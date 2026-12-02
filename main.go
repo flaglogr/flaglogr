@@ -49,8 +49,9 @@ func main() {
 	// │            Security configuration             │
 	// └                                               ┘
 	if !prod {
+		logr.Debug("Enabling CORS")
 		r.Use(cors.New(cors.Config{
-			AllowOrigins:     []string{conf.AppUrl},
+			AllowOrigins:     []string{conf.AppUrl, "http://localhost:8081"},
 			AllowMethods:     []string{"GET", "POST", "DELETE", "OPTIONS"},
 			AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
 			ExposeHeaders:    []string{"Content-Length"},
@@ -79,7 +80,7 @@ func main() {
 	// │               Routes, DB, Login               │
 	// └                                               ┘
 	db := model.Init(prod, &conf)
-	oidclogin.ConfigureFull(r, conf.AppUrl, conf.AppUrl, func(userid, name, email string, c *gin.Context) {
+	oidclogin.ConfigureFull(r, conf.AppUrl, conf.AppUrl+"/admin", func(userid, name, email string, c *gin.Context) {
 		uid := db.UpdateOrCreateUser(userid, name, email)
 		ses := sessions.Default(c)
 		ses.Set("userid", uid)

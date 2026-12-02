@@ -10,10 +10,11 @@
         "build-only": "vite build --base=/admin",
         "type-check": "vue-tsc --build --force",
         "lint": "eslint",
-        "lint:fix": "eslint --fix"
+        "lint-fix": "eslint --fix"
     },
     "dependencies": {
         "@fontsource/roboto": "^5.2.10",
+        "@janishutz/oidc-login-sdk-browser": "^1.7.4",
         "@mdi/font": "7.4.47",
         "pinia": "^3.0.4",
         "vue": "^3.5.30",

@@ -24,7 +24,8 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 	docs.SwaggerInfo.BasePath = "/"
 
-	r.Static("/admin", "./web")
+	admin := r.Group("/admin", oidclogin.EnsureLogin(false))
+	admin.Static("", "./web")
 
 	logr.Info("\n\n\n==> API documentation available at http://localhost:8080/swagger/index.html <==\n\n\n")
 }

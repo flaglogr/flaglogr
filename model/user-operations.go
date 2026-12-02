@@ -7,7 +7,7 @@ import (
 )
 
 func (db *DBConnector) GetUserByOIDCUserID(userid string) (User, bool) {
-	user, err := gorm.G[User](db.DB).Where("uid = ?", userid).First(context.Background())
+	user, err := gorm.G[User](db.DB).Where("id = ?", userid).First(context.Background())
 	if err != nil {
 		return User{
 			OidcId: userid,
