@@ -15,6 +15,18 @@ func (c *DBConnector) GetProject(id uint, uid uint) (Project, error) {
 	return gorm.G[Project](c.DB).Where("id = ? AND user_id = ?", id, uid).First(ctx)
 }
 
+func (c *DBConnector) GetProjectWithAPIKeys(id uint) (Project, error) {
+	return gorm.G[Project](c.DB).Where("id = ?", id).Preload("APIKeys", nil).First(ctx)
+}
+
+func (c *DBConnector) GetProjectIdFromApiKey(apikey string) (uint, error) {
+	key, err := gorm.G[APIKey](c.DB).Where("key = ?", apikey).First(ctx)
+	if err != nil {
+		return 0, err
+	}
+	return key.ProjectID, nil
+}
+
 func (c *DBConnector) UpdateProject(id uint, req UpdateProjectRequest, uid uint) bool {
 	project, err := c.GetProject(id, uid)
 	if err != nil {

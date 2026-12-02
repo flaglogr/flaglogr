@@ -24,6 +24,128 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/api/v1/abtesting/all": {
+            "get": {
+                "description": "Retrieve a list of all abtesting of all groups of the current user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "abtesting"
+                ],
+                "summary": "get all abtesting",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Project"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/abtesting/create": {
+            "put": {
+                "description": "Retrieve a list of all abtesting of all groups of the current user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "abtesting"
+                ],
+                "summary": "get all abtesting",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Project"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/abtesting/get/{id}": {
+            "get": {
+                "description": "Retrieve a list of all abtesting of all groups of the current user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "abtesting"
+                ],
+                "summary": "get all abtesting",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Project"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
+        "/api/v1/client/log/create": {
+            "put": {
+                "description": "Retrieve a list of all projects of all groups of the current user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "client"
+                ],
+                "summary": "Ingest logs",
+                "responses": {
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
         "/api/v1/projects/create": {
             "put": {
                 "description": "Create a new project for a given group",
@@ -149,6 +271,13 @@ const docTemplate = `{
                 "summary": "Update a project",
                 "parameters": [
                     {
+                        "type": "string",
+                        "description": "The id of the project to update",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
                         "description": "Details to update for the project",
                         "name": "payload",
                         "in": "body",
@@ -182,9 +311,13 @@ const docTemplate = `{
         "model.APIKey": {
             "type": "object",
             "required": [
+                "allowedOrigins",
                 "name"
             ],
             "properties": {
+                "allowedOrigins": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }

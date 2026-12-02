@@ -3,21 +3,22 @@ package model
 import "time"
 
 type Project struct {
-	ID          uint         `json:"-" gorm:"primaryKey"`
-	UserID      uint         `json:"-"`
-	GroupID     *uint        `json:"-"`
-	Name        string       `json:"name"`
-	UpdatedAt   time.Time    `json:"updatedAt"`
-	APIKeys     []APIKey     `json:"apiKeys" gorm:"constraint:OnDelete:CASCADE;"`
-	Evaluations []Evaluation `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
-	Analytics   []Analytics  `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
+	ID          uint             `json:"-" gorm:"primaryKey"`
+	UserID      uint             `json:"-"`
+	GroupID     *uint            `json:"-"`
+	Name        string           `json:"name"`
+	UpdatedAt   time.Time        `json:"updatedAt"`
+	APIKeys     []APIKey         `json:"apiKeys" gorm:"constraint:OnDelete:CASCADE;"`
+	Evaluations []Evaluation     `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
+	Analytics   []AnalyticsEvent `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
 }
 
 type APIKey struct {
-	ID        uint   `json:"-" gorm:"primaryKey"`
-	ProjectID uint   `json:"-"`
-	Name      string `json:"name"`
-	Key       string `json:"-"`
+	ID             uint   `json:"-" gorm:"primaryKey"`
+	ProjectID      uint   `json:"-"`
+	Name           string `json:"name"`
+	Key            string `json:"-"`
+	AllowedOrigins string `json:"allowedOrigins"`
 }
 
 type CreateProjectRequest struct {

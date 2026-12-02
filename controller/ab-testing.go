@@ -5,11 +5,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// Gin handler to get all projects
+// Gin handler to get all abtesting
 //
-// @Summary		get all projects
-// @Description	Retrieve a list of all projects of all groups of the current user
-// @Tags		projects
+// @Summary		get all abtesting
+// @Description	Retrieve a list of all abtesting of all groups of the current user
+// @Tags		abtesting
 // @Produce		json
 // @Success		200	{object}		[]model.Project
 // @Failure		401	{object}		nil
@@ -30,11 +30,11 @@ func (m *Controller) GetAllABTests(c *gin.Context) {
 	c.JSON(200, project)
 }
 
-// Gin handler to get all projects
+// Gin handler to get all abtesting
 //
-// @Summary		get all projects
-// @Description	Retrieve a list of all projects of all groups of the current user
-// @Tags		projects
+// @Summary		get all abtesting
+// @Description	Retrieve a list of all abtesting of all groups of the current user
+// @Tags		abtesting
 // @Produce		json
 // @Success		200	{object}		[]model.Project
 // @Failure		401	{object}		nil
@@ -45,11 +45,11 @@ func (m *Controller) GetABTestEvaluations(c *gin.Context) {
 	c.JSON(200, nil)
 }
 
-// Gin handler to get all projects
+// Gin handler to get all abtesting
 //
-// @Summary		get all projects
-// @Description	Retrieve a list of all projects of all groups of the current user
-// @Tags		projects
+// @Summary		get all abtesting
+// @Description	Retrieve a list of all abtesting of all groups of the current user
+// @Tags		abtesting
 // @Produce		json
 // @Success		200	{object}		[]model.Project
 // @Failure		401	{object}		nil

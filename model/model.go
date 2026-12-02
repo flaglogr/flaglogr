@@ -21,10 +21,13 @@ var ctx = context.Background()
 func Init(prod bool, conf *config.Config) *DBConnector {
 	var gormConf gorm.Config
 	if prod {
-		gormConf = gorm.Config{}
+		gormConf = gorm.Config{
+			CreateBatchSize: 250,
+		}
 	} else {
 		gormConf = gorm.Config{
 			Logger: logger.Default.LogMode(logger.Info),
+			CreateBatchSize: 250,
 		}
 	}
 
@@ -41,7 +44,8 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 	db.AutoMigrate(&EvaluationResult{})
 	db.AutoMigrate(&Flag{})
 	db.AutoMigrate(&FlagValues{})
-	db.AutoMigrate(&Analytics{})
+	db.AutoMigrate(&AnalyticsEvent{})
+	db.AutoMigrate(&EventData{})
 	db.AutoMigrate(&Project{})
 	db.AutoMigrate(&APIKey{})
 
