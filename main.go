@@ -48,14 +48,17 @@ func main() {
 	// ┌                                               ┐
 	// │            Security configuration             │
 	// └                                               ┘
-	r.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{conf.AppUrl},
-		AllowMethods:     []string{"GET", "POST", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
-		ExposeHeaders:    []string{"Content-Length"},
-		AllowCredentials: true,
-		MaxAge:           12 * time.Hour,
-	}))
+	if !prod {
+		r.Use(cors.New(cors.Config{
+			AllowOrigins:     []string{conf.AppUrl},
+			AllowMethods:     []string{"GET", "POST", "DELETE", "OPTIONS"},
+			AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+			ExposeHeaders:    []string{"Content-Length"},
+			AllowCredentials: true,
+			MaxAge:           12 * time.Hour,
+		}))
+	}
+	// TODO: CORS config on client urls
 	r.Use(util.DefaultHeaders)
 
 	r.Use(util.RateLimiter())

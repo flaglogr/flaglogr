@@ -67,14 +67,8 @@ const docTemplate = `{
                 ],
                 "summary": "get all abtesting",
                 "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/model.Project"
-                            }
-                        }
+                    "201": {
+                        "description": "Created"
                     },
                     "401": {
                         "description": "Unauthorized"
@@ -102,10 +96,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/model.Project"
-                            }
+                            "$ref": "#/definitions/model.Project"
                         }
                     },
                     "401": {
@@ -171,6 +162,12 @@ const docTemplate = `{
                     }
                 ],
                 "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/controller.CreatedResponse"
+                        }
+                    },
                     "401": {
                         "description": "Unauthorized"
                     },
@@ -288,7 +285,7 @@ const docTemplate = `{
                     }
                 ],
                 "responses": {
-                    "200": {
+                    "204": {
                         "description": "Project updated successfully"
                     },
                     "400": {
@@ -308,6 +305,17 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "controller.CreatedResponse": {
+            "type": "object",
+            "required": [
+                "id"
+            ],
+            "properties": {
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
         "model.APIKey": {
             "type": "object",
             "required": [
@@ -362,10 +370,6 @@ const docTemplate = `{
         "model.UpdateProjectRequest": {
             "type": "object",
             "properties": {
-                "groupId": {
-                    "type": "integer",
-                    "example": 1
-                },
                 "name": {
                     "type": "string",
                     "maxLength": 250,

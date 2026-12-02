@@ -43,6 +43,7 @@ func (m *Controller) GetProjects(c *gin.Context) {
 // @Produce		json
 // @Accept      json
 // @Param		payload body model.CreateProjectRequest true "The project to create"
+// @Failure		201	{object}		CreatedResponse
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
 // @Failure		500	{object}		nil
@@ -81,7 +82,7 @@ func (m *Controller) CreateProject(c *gin.Context) {
 // @Accept      json
 // @Param		id path string true "The id of the project to update"
 // @Param		payload body model.UpdateProjectRequest true "Details to update for the project"
-// @Success		200	{object}		nil "Project updated successfully"
+// @Success		204	{object}		nil "Project updated successfully"
 // @Failure		400	{object}		nil
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
@@ -108,14 +109,14 @@ func (m *Controller) UpdateProject(c *gin.Context) {
 		return
 	}
 
-	if m.db.UpdateProject(uint(id), req, uid) {
+	if err := m.db.UpdateProject(uint(id), req, uid); err != nil {
 		c.JSON(204, nil)
 	} else {
 		c.JSON(404, nil)
 	}
 }
 
-// DeleteSeller gin handler
+// DeleteProject gin handler
 //
 // @Summary		Delete given project
 // @Description	Deletes the specified project permanently, no questions asked, including all flags, evaluations and results
