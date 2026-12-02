@@ -58,6 +58,15 @@ const router = createRouter( {
             }
         },
         {
+            'path': '/profile',
+            'name': 'profile',
+            'component': () => import( '@/pages/ProfileView.vue' ),
+            'meta': {
+                'title': 'Profile',
+                'auth': true
+            }
+        },
+        {
             'path': '/login',
             'name': 'login',
             'component': () => import( '@/pages/LoginPage.vue' ),
