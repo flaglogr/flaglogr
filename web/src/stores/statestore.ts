@@ -12,16 +12,8 @@ import {
     request
 } from '@janishutz/oidc-login-sdk-browser';
 
-interface SelectedProject {
-    'idx': number;
-    'name': string;
-}
-
 export const useStateStore = defineStore( 'statestore', () => {
-    const selectedProject: Ref<SelectedProject> = ref( {
-        'idx': -1,
-        'name': ''
-    } );
+    const selectedProject: Ref<number> = ref( -1 );
     const projects: Ref<ModelProject[]> = ref( [] );
 
     const loadProjects = async () => {

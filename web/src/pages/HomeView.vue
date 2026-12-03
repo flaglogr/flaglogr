@@ -5,13 +5,17 @@
         <v-btn @click="openCreateProjectPopup">
             Create Project
         </v-btn>
-        <select>
-            <option v-for="(item, index) in statestore.projects" :key="index" :value="index">
+        <select v-model="statestore.selectedProject">
+            <option
+                v-for="(item, index) in statestore.projects"
+                :key="index"
+                :value="index"
+            >
                 {{ item.name }}
             </option>
         </select>
         <p>
-            Selected Project {{ statestore.selectedProject.name }}
+            Selected Project {{ statestore.projects[statestore.selectedProject] }} (idx {{ statestore.selectedProject }})
         </p>
         <create-project v-model="showCreateProject" />
     </v-container>
