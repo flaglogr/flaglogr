@@ -8,6 +8,9 @@ import type {
 import {
     defineStore
 } from 'pinia';
+import {
+    request
+} from '@janishutz/oidc-login-sdk-browser';
 
 interface SelectedProject {
     'idx': number;
@@ -21,8 +24,15 @@ export const useStateStore = defineStore( 'statestore', () => {
     } );
     const projects: Ref<ModelProject[]> = ref( [] );
 
+    const loadProjects = async () => {
+        projects.value = await ( await request.get( '/api/v1/projects/all' ) ).json() as ModelProject[];
+    };
+
+    loadProjects();
+
     return {
         selectedProject,
-        projects
+        projects,
+        loadProjects
     };
 } );

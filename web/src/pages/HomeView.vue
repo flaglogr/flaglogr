@@ -5,6 +5,11 @@
         <v-btn @click="openCreateProjectPopup">
             Create Project
         </v-btn>
+        <select>
+            <option v-for="(item, index) in statestore.projects" :key="index" :value="index">
+                {{ item.name }}
+            </option>
+        </select>
         <p>
             Selected Project {{ statestore.selectedProject.name }}
         </p>

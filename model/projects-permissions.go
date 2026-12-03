@@ -11,7 +11,6 @@ func (c *DBConnector) AddNewUserToProject(id uint, uidToAdd uint, permission uin
 		return errors.New("ERR_ONLY_ONE_OWNER_ALLOWED")
 	}
 
-	// TODO: Write this function
 	project, perm, err := c.GetProject(id, uid)
 	if err != nil {
 		return err

@@ -8,7 +8,7 @@ import (
 )
 
 func (c *DBConnector) GetAllProjects(uid uint) ([]Project, error) {
-	return gorm.G[Project](c.DB).Where("id = (?)", c.DB.Table("project_permissions").Select("project_id").Where("user_id = ?", uid)).Find(ctx)
+	return gorm.G[Project](c.DB).Where("id IN (?)", c.DB.Table("project_permissions").Select("project_id").Where("user_id = ?", uid)).Find(ctx)
 }
 
 func (c *DBConnector) GetProject(id uint, uid uint) (Project, uint, error) {
