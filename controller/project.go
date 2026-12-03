@@ -64,7 +64,7 @@ func (m *Controller) CreateProject(c *gin.Context) {
 	}
 
 	id, err := m.db.CreateProject(req, uid)
-	if err != nil {
+	if err == nil {
 		c.JSON(201, CreatedResponse{
 			Id: id,
 		})
@@ -110,9 +110,9 @@ func (m *Controller) UpdateProject(c *gin.Context) {
 	}
 
 	if err := m.db.UpdateProject(uint(id), req, uid); err != nil {
-		c.JSON(204, nil)
-	} else {
 		c.JSON(404, nil)
+	} else {
+		c.JSON(204, nil)
 	}
 }
 
@@ -144,8 +144,8 @@ func (m *Controller) DeleteProject(c *gin.Context) {
 	}
 
 	if err := m.db.DeleteProject(uint(id), uid); err != nil {
-		c.JSON(204, nil)
-	} else {
 		c.JSON(404, nil)
+	} else {
+		c.JSON(204, nil)
 	}
 }

@@ -1,7 +1,34 @@
 <template>
-    <HelloWorld />
+    <v-container class="fill-height d-flex flex-column justify-center" max-width="1100">
+        <h1>flaglogr</h1>
+        <p>Welcome back, {{ authstore.username }}</p>
+        <v-btn @click="openCreateProjectPopup">
+            Create Project
+        </v-btn>
+        <p>
+            Selected Project {{ statestore.selectedProject.name }}
+        </p>
+        <create-project v-model="showCreateProject" />
+    </v-container>
 </template>
 
 <script lang="ts" setup>
-    import HelloWorld from '@/components/HelloWorld.vue';
+    import CreateProject from '@/components/popups/CreateProject.vue';
+    import {
+        ref
+    } from 'vue';
+    import {
+        useAuthStore
+    } from '@/stores/authstore';
+    import {
+        useStateStore
+    } from '@/stores/statestore';
+
+    const showCreateProject = ref( false );
+    const authstore = useAuthStore();
+    const statestore = useStateStore();
+
+    const openCreateProjectPopup = () => {
+        showCreateProject.value = true;
+    };
 </script>
