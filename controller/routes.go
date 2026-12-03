@@ -12,7 +12,8 @@ import (
 func (c *Controller) AddRoutes(r *gin.Engine) {
 	api := r.Group("/api/v1")
 	projects := api.Group("/projects", oidclogin.EnsureLogin(false))
-	projects.GET("/get", c.GetProjects)
+	projects.GET("/all", c.GetProjects)
+	projects.GET("/get/:id", c.GetSpecificProject)
 	projects.PUT("/create", c.CreateProject)
 	projects.PATCH("/update/:id", c.UpdateProject)
 	projects.DELETE("/delete/:id", c.DeleteProject)

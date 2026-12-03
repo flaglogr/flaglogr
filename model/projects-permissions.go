@@ -12,17 +12,12 @@ func (c *DBConnector) AddNewUserToProject(id uint, uidToAdd uint, permission uin
 	}
 
 	// TODO: Write this function
-	project, err := c.GetProject(id, uid)
+	project, perm, err := c.GetProject(id, uid)
 	if err != nil {
 		return err
 	}
 
-	executingUserPermissions, err := gorm.G[ProjectPermission](c.DB).Where("user_id = ? AND project_id = ?", uid, id).First(ctx)
-	if err != nil {
-		return err
-	}
-
-	if executingUserPermissions.Permission < 2 {
+	if perm < 2 {
 		return errors.New("ERR_MISSING_PERMISSION")
 	}
 

@@ -20,7 +20,7 @@ import (
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
 // @Failure		500	{object}		nil
-// @Router		/api/v1/projects/get [get]
+// @Router		/api/v1/projects/all [get]
 func (m *Controller) GetProjects(c *gin.Context) {
 	uid, ok := sessions.Default(c).Get("userid").(uint)
 	if !ok {
@@ -29,6 +29,31 @@ func (m *Controller) GetProjects(c *gin.Context) {
 	}
 
 	project, err := m.db.GetAllProjects(uid)
+	if err != nil {
+		c.AbortWithStatus(404)
+	}
+	c.JSON(200, project)
+}
+
+// Gin handler to get specific project
+//
+// @Summary		get a specific project
+// @Description	Retrieve a the specified projects of all groups of the current user
+// @Tags		projects
+// @Produce		json
+// @Success		200	{object}		model.Project
+// @Failure		401	{object}		nil
+// @Failure		403	{object}		nil
+// @Failure		500	{object}		nil
+// @Router		/api/v1/projects/get/:id [get]
+func (m *Controller) GetSpecificProject(c *gin.Context) {
+	uid, ok := sessions.Default(c).Get("userid").(uint)
+	if !ok {
+		c.AbortWithStatus(401)
+		return
+	}
+
+	project, err := m.db.GetProjectWithAPIKeys(uid)
 	if err != nil {
 		c.AbortWithStatus(404)
 	}

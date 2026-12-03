@@ -137,6 +137,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/api/v1/projects/all": {
+            "get": {
+                "description": "Retrieve a list of all projects of all groups of the current user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "projects"
+                ],
+                "summary": "get all projects",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Project"
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "500": {
+                        "description": "Internal Server Error"
+                    }
+                }
+            }
+        },
         "/api/v1/projects/create": {
             "put": {
                 "description": "Create a new project for a given group",
@@ -221,24 +253,21 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/v1/projects/get": {
+        "/api/v1/projects/get/:id": {
             "get": {
-                "description": "Retrieve a list of all projects of all groups of the current user",
+                "description": "Retrieve a the specified projects of all groups of the current user",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "projects"
                 ],
-                "summary": "get all projects",
+                "summary": "get a specific project",
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/model.Project"
-                            }
+                            "$ref": "#/definitions/model.Project"
                         }
                     },
                     "401": {
@@ -391,7 +420,6 @@ const docTemplate = `{
         "model.Project": {
             "type": "object",
             "required": [
-                "apiKeys",
                 "name",
                 "updatedAt"
             ],

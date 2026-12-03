@@ -50,7 +50,6 @@ definitions:
       updatedAt:
         type: string
     required:
-    - apiKeys
     - name
     - updatedAt
     type: object
@@ -150,6 +149,27 @@ paths:
       summary: Ingest logs
       tags:
       - client
+  /api/v1/projects/all:
+    get:
+      description: Retrieve a list of all projects of all groups of the current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Project'
+            type: array
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "500":
+          description: Internal Server Error
+      summary: get all projects
+      tags:
+      - projects
   /api/v1/projects/create:
     put:
       consumes:
@@ -206,25 +226,24 @@ paths:
       summary: Delete given project
       tags:
       - projects
-  /api/v1/projects/get:
+  /api/v1/projects/get/:id:
     get:
-      description: Retrieve a list of all projects of all groups of the current user
+      description: Retrieve a the specified projects of all groups of the current
+        user
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            items:
-              $ref: '#/definitions/model.Project'
-            type: array
+            $ref: '#/definitions/model.Project'
         "401":
           description: Unauthorized
         "403":
           description: Forbidden
         "500":
           description: Internal Server Error
-      summary: get all projects
+      summary: get a specific project
       tags:
       - projects
   /api/v1/projects/update/{id}:
