@@ -17,9 +17,7 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	projects.PUT("/create", c.CreateProject)
 	projects.PATCH("/update/:id", c.UpdateProject)
 	projects.DELETE("/delete/:id", c.DeleteProject)
-
-	logs := api.Group("/logs", oidclogin.EnsureLogin(false))
-	logs.GET("/all")
+	projects.DELETE("/logs/:id/events", c.DeleteProject)
 
 	// FIX: completely rework this API layout
 	abtesting := api.Group("/abtesting", oidclogin.EnsureLogin(false))

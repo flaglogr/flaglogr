@@ -4,6 +4,11 @@ import (
 	"gorm.io/gorm"
 )
 
+func (db *DBConnector) GetLogEvents(projectid uint, uid uint) ([]AnalyticsEvent, error) {
+	// FIX: access control
+	return gorm.G[AnalyticsEvent](db.DB).Where("project_id = ?", projectid).Find(ctx)
+}
+
 func (db *DBConnector) GetLogs(projectid uint, offset uint, count uint) ([]AnalyticsEvent, error) {
 	if count > 100 {
 		count = 100
