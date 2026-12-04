@@ -41,8 +41,6 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 
 	db.AutoMigrate(&User{})
 	db.AutoMigrate(&ProjectPermission{})
-	db.AutoMigrate(&Evaluation{})
-	db.AutoMigrate(&EvaluationResult{})
 	db.AutoMigrate(&Flag{})
 	db.AutoMigrate(&FlagValues{})
 	db.AutoMigrate(&AnalyticsEvent{})

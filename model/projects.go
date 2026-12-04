@@ -3,13 +3,12 @@ package model
 import "time"
 
 type Project struct {
-	ID          uint                `json:"-" gorm:"primaryKey"`
-	Name        string              `json:"name"`
-	UpdatedAt   time.Time           `json:"updatedAt"`
-	APIKeys     []APIKey            `json:"apiKeys,omitempty" gorm:"constraint:OnDelete:CASCADE;"`
-	Evaluations []Evaluation        `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
-	Analytics   []AnalyticsEvent    `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
-	Members     []ProjectPermission `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
+	ID        uint                `json:"-" gorm:"primaryKey"`
+	Name      string              `json:"name"`
+	UpdatedAt time.Time           `json:"updatedAt"`
+	APIKeys   []APIKey            `json:"apiKeys,omitempty" gorm:"constraint:OnDelete:CASCADE;"`
+	Analytics []AnalyticsEvent    `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
+	Members   []ProjectPermission `json:"-" gorm:"constraint:OnDelete:CASCADE;"`
 }
 
 type APIKey struct {

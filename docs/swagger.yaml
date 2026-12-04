@@ -77,7 +77,8 @@ info:
 paths:
   /api/v1/abtesting/all:
     get:
-      description: Retrieve a list of all abtesting of all groups of the current user
+      description: Retrieve a list of all A/B tests of the current project of the
+        current user
       produces:
       - application/json
       responses:
@@ -93,7 +94,7 @@ paths:
           description: Forbidden
         "500":
           description: Internal Server Error
-      summary: get all abtesting
+      summary: get all A/B tests
       tags:
       - abtesting
   /api/v1/abtesting/create:
@@ -115,7 +116,7 @@ paths:
       - abtesting
   /api/v1/abtesting/get/{id}:
     get:
-      description: Retrieve a list of all abtesting of all groups of the current user
+      description: Retrieve the details of a given A/B test
       produces:
       - application/json
       responses:
@@ -129,7 +130,7 @@ paths:
           description: Forbidden
         "500":
           description: Internal Server Error
-      summary: get all abtesting
+      summary: get A/B test details
       tags:
       - abtesting
   /api/v1/client/log/create:

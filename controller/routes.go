@@ -18,6 +18,17 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	projects.PATCH("/update/:id", c.UpdateProject)
 	projects.DELETE("/delete/:id", c.DeleteProject)
 
+	logs := api.Group("/logs", oidclogin.EnsureLogin(false))
+	logs.GET("/all")
+
+	// FIX: completely rework this API layout
+	abtesting := api.Group("/abtesting", oidclogin.EnsureLogin(false))
+	abtesting.GET("/all", c.GetAllABTests)
+	abtesting.GET("/all/:id", c.GetABTestEvaluations)
+
+	client := api.Group("/client")
+	client.GET("/log/create", c.LogData)
+
 	r.GET("/user/profile", oidclogin.EnsureLogin(false), c.GetUserProfile)
 
 	// ── Healthcheck ──────────────────────────────────────────────────

@@ -7,8 +7,8 @@ import (
 
 // Gin handler to get all abtesting
 //
-// @Summary		get all abtesting
-// @Description	Retrieve a list of all abtesting of all groups of the current user
+// @Summary		get all A/B tests
+// @Description	Retrieve a list of all A/B tests of the current project of the current user
 // @Tags		abtesting
 // @Produce		json
 // @Success		200	{object}		[]model.Project
@@ -32,8 +32,8 @@ func (m *Controller) GetAllABTests(c *gin.Context) {
 
 // Gin handler to get all abtesting
 //
-// @Summary		get all abtesting
-// @Description	Retrieve a list of all abtesting of all groups of the current user
+// @Summary		get A/B test details
+// @Description	Retrieve the details of a given A/B test
 // @Tags		abtesting
 // @Produce		json
 // @Success		200	{object}		model.Project
@@ -45,7 +45,7 @@ func (m *Controller) GetABTestEvaluations(c *gin.Context) {
 	c.JSON(200, nil)
 }
 
-// Gin handler to get all abtesting
+// Gin handler to create a new A/B test
 //
 // @Summary		get all abtesting
 // @Description	Retrieve a list of all abtesting of all groups of the current user

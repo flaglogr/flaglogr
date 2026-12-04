@@ -26,14 +26,14 @@ const docTemplate = `{
     "paths": {
         "/api/v1/abtesting/all": {
             "get": {
-                "description": "Retrieve a list of all abtesting of all groups of the current user",
+                "description": "Retrieve a list of all A/B tests of the current project of the current user",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "abtesting"
                 ],
-                "summary": "get all abtesting",
+                "summary": "get all A/B tests",
                 "responses": {
                     "200": {
                         "description": "OK",
@@ -84,14 +84,14 @@ const docTemplate = `{
         },
         "/api/v1/abtesting/get/{id}": {
             "get": {
-                "description": "Retrieve a list of all abtesting of all groups of the current user",
+                "description": "Retrieve the details of a given A/B test",
                 "produces": [
                     "application/json"
                 ],
                 "tags": [
                     "abtesting"
                 ],
-                "summary": "get all abtesting",
+                "summary": "get A/B test details",
                 "responses": {
                     "200": {
                         "description": "OK",
