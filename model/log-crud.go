@@ -5,16 +5,22 @@ import (
 )
 
 func (db *DBConnector) GetLogEvents(projectid uint, uid uint) ([]AnalyticsEvent, error) {
-	// FIX: access control
+	_, _, err := db.GetProject(projectid, uid)
+	if err != nil {
+		return nil, err
+	}
 	return gorm.G[AnalyticsEvent](db.DB).Where("project_id = ?", projectid).Find(ctx)
 }
 
-func (db *DBConnector) GetLogs(projectid uint, offset uint, count uint) ([]AnalyticsEvent, error) {
+func (db *DBConnector) GetLogs(projectid uint, userid uint, eventId uint, offset uint, count uint) ([]EventData, error) {
 	if count > 100 {
 		count = 100
 	}
-	// FIX: access control
-	return gorm.G[AnalyticsEvent](db.DB).Where("project_id = ?", projectid).Offset(int(offset)).Limit(int(count)).Preload("Analytics", nil).Find(ctx)
+	_, _, err := db.GetProject(projectid, userid)
+	if err != nil {
+		return nil, err
+	}
+	return gorm.G[EventData](db.DB).Where("project_id = ? AND analytics_event_id", projectid, eventId).Offset(int(offset)).Limit(int(count)).Find(ctx)
 }
 
 func (db *DBConnector) getLogEventIdentifierToIdMapping(projectid uint) (map[string]uint, error) {
@@ -36,7 +42,7 @@ func (db *DBConnector) StoreLogs(apikey string, sessionid string, events []Event
 		return err
 	}
 
-	// TODO: create a new AnalyticsEvent when it doesn't exist (and guess type?)
+	// TODO: create a new AnalyticsEvent when it doesn't exist (and guess type? How?)
 	eventsList, err := db.getLogEventIdentifierToIdMapping(projectid)
 	if err != nil {
 		return err

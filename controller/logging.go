@@ -42,7 +42,7 @@ func (m *Controller) LogData(c *gin.Context) {
 // @Failure		401	{object}		nil
 // @Failure		403	{object}		nil
 // @Failure		500	{object}		nil
-// @Router		/api/v1/projects/logs/:id/events [get]
+// @Router		/api/v1/projects/logs/{projectId}/events [get]
 func (m *Controller) GetAllLogEvents(c *gin.Context) {
 	uid, ok := sessions.Default(c).Get("userid").(uint)
 	if !ok {
@@ -56,10 +56,48 @@ func (m *Controller) GetAllLogEvents(c *gin.Context) {
 		return
 	}
 
-	project, err := m.db.GetLogEvents(uint(id), uid)
+	events, err := m.db.GetLogEvents(uint(id), uid)
 	if err != nil {
 		c.AbortWithStatus(404)
 	} else {
-		c.JSON(200, project)
+		c.JSON(200, events)
+	}
+}
+
+// Gin handler to get all log events for a given project
+//
+// @Summary		get all log events
+// @Description	Retrieve a list of log events for the specified project
+// @Tags		abtesting
+// @Produce		json
+// @Success		200	{object}		[]model.AnalyticsEvent
+// @Failure		401	{object}		nil
+// @Failure		403	{object}		nil
+// @Failure		500	{object}		nil
+// @Router		/api/v1/projects/logs/{projectId}/event/{eventId} [get]
+func (m *Controller) GetLogDataForEvent(c *gin.Context) {
+	uid, ok := sessions.Default(c).Get("userid").(uint)
+	if !ok {
+		c.AbortWithStatus(401)
+		return
+	}
+
+	projectId, err := strconv.ParseUint(c.Param("projectId"), 10, 32)
+	if err != nil {
+		c.AbortWithStatus(400)
+		return
+	}
+	eventId, err := strconv.ParseUint(c.Param("eventId"), 10, 32)
+	if err != nil {
+		c.AbortWithStatus(400)
+		return
+	}
+
+	// TODO: offset and limit
+	logs, err := m.db.GetLogs(uint(projectId), uid, uint(eventId), 0, 50)
+	if err != nil {
+		c.AbortWithStatus(404)
+	} else {
+		c.JSON(200, logs)
 	}
 }
